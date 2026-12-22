@@ -3,6 +3,8 @@
 
 (require xml)
 
+(define-struct post (title category posted description))
+
 (define (component-navbar) '(nav (a ((href "/")) "Home") 
                                  (a ((href "/blog")) "Blog")
                                  (a ((href "/contact")) "Contact")
