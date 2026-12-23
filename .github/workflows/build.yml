@@ -12,20 +12,18 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Set up saxon
+      - name: Set up racket
         run: |
-          wget -P /tmp/saxon https://github.com/Saxonica/Saxon-HE/releases/download/SaxonHE12-9/SaxonHE12-9J.zip
-          unzip -d /tmp/saxon /tmp/saxon/SaxonHE12-9J.zip
+            apt install racket
 
       - name: Update contents
         run: | 
           git pull origin master
-          rm -rf ./docs/*
+          git checkout -b site
       
       - name: Build XSLT to HTML and copy static resources
         run: | 
-          java -jar /tmp/saxon/saxon-he-12.9.jar -xsl:src/main.xsl -s:src/data/posts.xml -ext:on
-          cp src/global.css docs/global.css
+          racket make.rkt
 
       - name: Commit and push changes
         run: |
