@@ -1,9 +1,5 @@
 #lang racket
 
-(define (process-rkt-file path) 
-    (read (open-input-string (with-output-to-string
-        (thunk (dynamic-require path #f))))))
-
 ; Setting up docs directory
 (if (eq? (directory-exists? "docs") #f)
     (make-directory "docs")
@@ -13,13 +9,11 @@
 ; Process function
 (define (process-file f) 
     (let ([target (string-replace (string-replace (path->string f) "src/pages" "docs") ".rkt" "")])
-
         (cond 
             ; Handle directories
             [(directory-exists? f)                      (make-directory target)]
             ; Handle files that end in rkt
-            [(bytes=? (filename-extension f) #"rkt")    (display-to-file (process-rkt-file f) target)]
-;            [(bytes=? (filename-extension f) #"rkt")    (display-to-file (display-to-string (process-command "/bin/racket" (path->string f))) target)] 
+            [(bytes=? (filename-extension f) #"rkt")    (dynamic-require f #f)]
             ; Handle files that don't end in rkt
             [#t                                         (copy-file f target)]))
     f)
