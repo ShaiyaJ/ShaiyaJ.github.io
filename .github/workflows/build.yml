@@ -32,6 +32,6 @@ jobs:
           git remote set-url origin https://x-access-token:${GITHUB_TOKEN}@github.com/${{ github.repository }}.git
           git add ./docs/ -f
           git commit -m "Update website docs" || echo "No changes"
-          git push origin master
+          git push origin site
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
